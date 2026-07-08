@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+dist/
+
+# IDE
+.idea/
+.vs/
+*.user
+
+# Decompiled Vintage Story game source — proprietary, reference-only, never publish.
+# (The .csproj already excludes it from compilation.)
+decomp/

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- VS 1.22.x runs on .NET 10 (see ../README.md). -->
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+
+    <!-- Output dll name; MUST match "modid" in modinfo.json so the loader pairs them. -->
+    <AssemblyName>buildersinventory</AssemblyName>
+
+    <!-- Flatten output to bin/<Config>/ (no net10.0 subfolder) so build.sh stays simple. -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!-- decomp/ holds reference-only decompiled game source; never compile it. -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Game assemblies = ground truth. Resolved via VINTAGE_STORY (../activate.sh).
+         <Private>false</Private> = don't copy into our output; the game already has them. -->
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(VINTAGE_STORY)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- protobuf-net attributes for network-channel packet types. Ships with the
+         game (Lib/); Private=false so we compile against it but don't bundle it. -->
+    <Reference Include="protobuf-net">
+      <HintPath>$(VINTAGE_STORY)/Lib/protobuf-net.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+{
+  "type": "code",
+  "modid": "buildersinventory",
+  "name": "Builder's Inventory",
+  "version": "0.1.0",
+  "description": "A tabbed base-logistics panel that opens alongside your inventory near tagged storage, letting you pull items into and dump items back from your hotbar/backpack without walking chest to chest. Does not expand carry capacity.",
+  "authors": ["Worm"],
+  "license": "MIT",
+  "side": "universal",
+  "dependencies": {
+    "game": "1.22.3"
+  }
+}
